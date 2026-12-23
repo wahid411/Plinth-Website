@@ -1,0 +1,28 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+
+type RevealProps = {
+  children: ReactNode
+  /** Seconds. Use `index * 0.06` to stagger a group of cards. */
+  delay?: number
+  /** Start offset in pixels. Kept small so the motion reads as a settle, not a slide. */
+  y?: number
+  className?: string
+}
+
+/** Fades and lifts content into place once, when it first scrolls into view. */
+export function Reveal({ children, delay = 0, y = 14, className }: RevealProps) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -80px 0px' }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
