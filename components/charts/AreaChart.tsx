@@ -190,8 +190,8 @@ export function AreaChart({ data, valueFormat, label, height = 240, className, i
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
+          initial={{ pathLength: 0 } as any}
+          whileInView={{ pathLength: 1 } as any}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: EASE }}
         />
